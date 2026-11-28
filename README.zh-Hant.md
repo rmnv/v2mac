@@ -6,17 +6,17 @@
 VLESS、REALITY、VMess、Trojan、Shadowsocks、Hysteria2 和 WireGuard，集成在一個為 Apple Silicon / Intel 打造的快速 SwiftUI 菜單欄應用中。</p>
 
 <p align="center">
-  <a href="https://github.com/v2macapp/v2mac/releases/latest"><img src="https://img.shields.io/github/v/release/v2macapp/v2mac?label=release&color=0A84FF" alt="最新版本"></a>
-  <a href="https://github.com/v2macapp/v2mac/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fv2macapp%2Fv2mac%2Fbadges%2Fdownloads.json" alt="下載量"></a>
-  <a href="https://github.com/v2macapp/v2mac/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/v2macapp/v2mac/ci.yml?branch=main&label=CI" alt="CI 狀態"></a>
+  <a href="https://github.com/rmnv/v2mac/releases/latest"><img src="https://img.shields.io/github/v/release/rmnv/v2mac?label=release&color=0A84FF" alt="最新版本"></a>
+  <a href="https://github.com/rmnv/v2mac/releases"><img src="https://img.shields.io/github/downloads/rmnv/v2mac/total?label=downloads" alt="下載量"></a>
+  <a href="https://github.com/rmnv/v2mac/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/rmnv/v2mac/ci.yml?branch=main&label=CI" alt="CI 狀態"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-000000?logo=apple" alt="macOS 14 或更高">
   <img src="https://img.shields.io/badge/architecture-arm64%20%7C%20x86__64-555555" alt="Apple Silicon / Intel">
   <img src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white" alt="Swift 6">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/v2macapp/v2mac?color=blue" alt="GPL-3.0 許可證"></a>
-  <a href="https://github.com/v2macapp/v2mac/stargazers"><img src="https://img.shields.io/github/stars/v2macapp/v2mac?style=flat&color=FFCC00" alt="GitHub 星標"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/rmnv/v2mac?color=blue" alt="GPL-3.0 許可證"></a>
+  <a href="https://github.com/rmnv/v2mac/stargazers"><img src="https://img.shields.io/github/stars/rmnv/v2mac?style=flat&color=FFCC00" alt="GitHub 星標"></a>
 </p>
 
-<p align="center"><a href="https://github.com/v2macapp/v2mac/releases/latest/download/V2Mac.dmg"><img src="docs/images/download-apple-silicon.svg" alt="Download V2Mac for Apple Silicon" width="300"></a> <a href="https://github.com/v2macapp/v2mac/releases/latest/download/V2Mac-Intel.dmg"><img src="docs/images/download-intel.svg" alt="Download V2Mac for Intel" width="300"></a></p>
+<p align="center"><a href="https://github.com/rmnv/v2mac/releases/latest/download/V2Mac.dmg"><img src="docs/images/download-apple-silicon.svg" alt="Download V2Mac for Apple Silicon" width="300"></a> <a href="https://github.com/rmnv/v2mac/releases/latest/download/V2Mac-Intel.dmg"><img src="docs/images/download-intel.svg" alt="Download V2Mac for Intel" width="300"></a></p>
 
 <p align="center"><a href="README.md">English</a> | <a href="README.fa.md">فارسی</a> | <a href="README.zh.md">简体中文</a> | 繁體中文 | <a href="README.ru.md">Русский</a> | <a href="README.de.md">Deutsch</a></p>
 
@@ -32,13 +32,24 @@ VLESS、REALITY、VMess、Trojan、Shadowsocks、Hysteria2 和 WireGuard，集�
 
 粘貼訂閱連結、選擇伺服器，即可獲得本地 SOCKS5 + HTTP 代理；或打開 TUN 模式讓整台 Mac 走代理。V2Mac 是免費開源的 **macOS 版 v2rayN / V2RayX 替代品**，使用 SwiftUI 和 Liquid Glass 原生編寫。無 Electron、無統計分析、無遙測。
 
+## 關於此分支
+
+此分支由 **[Anton Romanov](https://github.com/rmnv)** 維護，目前基於上游 V2Mac 1.13.0。
+
+- 訂閱請求預設傳送持久、可編輯且相容 Remnawave 的 `x-hwid` 與裝置資訊；可在 **設定 → 伺服器** 中關閉、修改或重新產生。
+- 發布、問題、更新和「關於」連結均指向此分支。
+- 保留原始應用程式識別碼和 `~/Library/Application Support/v2mac`，因此現有設定、配置與鑰匙圈項目會原地遷移。
+- HWID 僅保留在本機，不包含在可攜式設定備份中。
+
+其餘部分跟隨[上游 V2Mac](https://github.com/v2macapp/v2mac)。署名資訊見 [NOTICE](NOTICE)。
+
 ## 安裝
 
-<p align="center"><a href="https://github.com/v2macapp/v2mac/releases/latest/download/V2Mac.dmg"><img src="docs/images/download-apple-silicon.svg" alt="Download V2Mac for Apple Silicon" width="300"></a> <a href="https://github.com/v2macapp/v2mac/releases/latest/download/V2Mac-Intel.dmg"><img src="docs/images/download-intel.svg" alt="Download V2Mac for Intel" width="300"></a></p>
+<p align="center"><a href="https://github.com/rmnv/v2mac/releases/latest/download/V2Mac.dmg"><img src="docs/images/download-apple-silicon.svg" alt="Download V2Mac for Apple Silicon" width="300"></a> <a href="https://github.com/rmnv/v2mac/releases/latest/download/V2Mac-Intel.dmg"><img src="docs/images/download-intel.svg" alt="Download V2Mac for Intel" width="300"></a></p>
 
 <p align="center"><sub>不確定選哪個？蘋果選單 → <b>關於這台 Mac</b>：顯示<b>晶片</b>的是 Apple Silicon，顯示<b>處理器</b>的是 Intel。</sub></p>
 
-也可以用 **Homebrew** 安裝，它會自動選擇適合你 Mac 的版本：
+下面的 Homebrew 指令安裝的是**上游版本**，不包含此分支的 HWID 修改：
 
 ```sh
 brew install --cask v2macapp/tap/v2mac
@@ -47,7 +58,7 @@ brew install --cask v2macapp/tap/v2mac
 > [!NOTE]
 > V2Mac 尚未經過公證，macOS 會阻擋首次啓動。打開 **系統設定 → 隱私權與安全性**，點擊 **強制打開**。詳見[安裝指南](https://github.com/v2macapp/v2mac/wiki/zh-Hant-Installation)。
 
-之後 V2Mac 會自動保持最新：只下載有變化的檔案，並在退出時安裝。舊版本見 [Releases](https://github.com/v2macapp/v2mac/releases) 頁面。
+此分支的建置會檢查其 [Releases](https://github.com/rmnv/v2mac/releases) 頁面。除非發布包含由本應用程式更新金鑰簽署的檔案，否則請手動安裝本機建置或手動發布的 DMG。
 
 ### 快速開始
 
@@ -111,7 +122,7 @@ brew install --cask v2macapp/tap/v2mac
 | [故障排除與常見問題](https://github.com/v2macapp/v2mac/wiki/zh-Hant-Troubleshooting-and-FAQ) | 常見問題與解答 |
 | [已知限制](https://github.com/v2macapp/v2mac/wiki/zh-Hant-Known-Limitations) | 每種模式覆蓋什麼、不覆蓋什麼；如何報告漏洞 |
 
-如需在 Chrome 中防止洩漏，可搭配同一作者的免費擴展 [**noleaker**](https://github.com/v2macapp/noleaker)。
+如需在 Chrome 中防止洩漏，可搭配上游 V2Mac 專案的免費擴展 [**noleaker**](https://github.com/v2macapp/noleaker)。
 
 ## 從源碼構建
 
@@ -123,10 +134,27 @@ xcodebuild -project v2mac.xcodeproj -scheme v2mac -configuration Debug build
 
 建置 Intel Debug 版本時，用 `ARCH=x86_64 Scripts/fetch-core.sh` 取得核心，並為 `xcodebuild` 加上 `ARCHS=x86_64`。用 `ARCH=x86_64 Scripts/make-dmg.sh` 封裝 Intel DMG。
 
-需要 Xcode 26+ 和 [XcodeGen](https://github.com/yonaskolb/XcodeGen)。設計文檔：[docs/SPEC.md](docs/SPEC.md)。測試：`cd Packages/V2MacCore && swift test`。歡迎在 [Issues](https://github.com/v2macapp/v2mac/issues) 提交問題和 PR。
+需要 Xcode 26+ 和 [XcodeGen](https://github.com/yonaskolb/XcodeGen)。設計文檔：[docs/SPEC.md](docs/SPEC.md)。測試：`cd Packages/V2MacCore && swift test`。歡迎在 [Issues](https://github.com/rmnv/v2mac/issues) 提交問題和 PR。
+
+### 維護與發布分支
+
+將上游與自己的分支設為不同的 remote，把上游合併到自訂分支，測試後推送，不要強制覆蓋遠端歷史：
+
+```sh
+git remote add upstream https://github.com/v2macapp/v2mac.git
+git fetch upstream --tags
+git switch hwid-fork
+git merge upstream/main
+cd Packages/V2MacCore && swift test && cd ../..
+xcodegen generate
+Scripts/make-dmg.sh
+git push -u origin hwid-fork
+```
+
+發布前先取得並整合 `origin/main`，再把已測試的分支合併到 `main`，建立 GitHub Release，並上傳 `dist/` 中的 DMG 與對應的 `.sha256`。應用程式內自動更新還需要與內建公鑰相符的私有更新簽署金鑰；切勿公開該金鑰，也不要把未簽署檔案作為自動更新發布。
 
 ## 許可證
 
-[GPL-3.0](LICENSE)。內置 [Xray-core](https://github.com/XTLS/Xray-core)（MPL-2.0）；見 [THIRD_PARTY.md](THIRD_PARTY.md)。
+[GPL-3.0](LICENSE)。內置 [Xray-core](https://github.com/XTLS/Xray-core)（MPL-2.0）；見 [THIRD_PARTY.md](THIRD_PARTY.md) 和 [NOTICE](NOTICE)。
 
 <p align="center"><sub>如果 V2Mac 對你有幫助，點個 ⭐ 能讓更多人發現它。</sub></p>

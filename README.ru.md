@@ -6,17 +6,17 @@
 VLESS, REALITY, VMess, Trojan, Shadowsocks, Hysteria2 и WireGuard в быстром приложении для строки меню на SwiftUI для Apple Silicon / Intel.</p>
 
 <p align="center">
-  <a href="https://github.com/v2macapp/v2mac/releases/latest"><img src="https://img.shields.io/github/v/release/v2macapp/v2mac?label=release&color=0A84FF" alt="Последний релиз"></a>
-  <a href="https://github.com/v2macapp/v2mac/releases"><img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fv2macapp%2Fv2mac%2Fbadges%2Fdownloads.json" alt="Загрузки"></a>
-  <a href="https://github.com/v2macapp/v2mac/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/v2macapp/v2mac/ci.yml?branch=main&label=CI" alt="Статус CI"></a>
+  <a href="https://github.com/rmnv/v2mac/releases/latest"><img src="https://img.shields.io/github/v/release/rmnv/v2mac?label=release&color=0A84FF" alt="Последний релиз"></a>
+  <a href="https://github.com/rmnv/v2mac/releases"><img src="https://img.shields.io/github/downloads/rmnv/v2mac/total?label=downloads" alt="Загрузки"></a>
+  <a href="https://github.com/rmnv/v2mac/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/rmnv/v2mac/ci.yml?branch=main&label=CI" alt="Статус CI"></a>
   <img src="https://img.shields.io/badge/macOS-14%2B-000000?logo=apple" alt="macOS 14 или новее">
   <img src="https://img.shields.io/badge/architecture-arm64%20%7C%20x86__64-555555" alt="Apple Silicon / Intel">
   <img src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white" alt="Swift 6">
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/v2macapp/v2mac?color=blue" alt="Лицензия GPL-3.0"></a>
-  <a href="https://github.com/v2macapp/v2mac/stargazers"><img src="https://img.shields.io/github/stars/v2macapp/v2mac?style=flat&color=FFCC00" alt="Звёзды на GitHub"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/rmnv/v2mac?color=blue" alt="Лицензия GPL-3.0"></a>
+  <a href="https://github.com/rmnv/v2mac/stargazers"><img src="https://img.shields.io/github/stars/rmnv/v2mac?style=flat&color=FFCC00" alt="Звёзды на GitHub"></a>
 </p>
 
-<p align="center"><a href="https://github.com/v2macapp/v2mac/releases/latest/download/V2Mac.dmg"><img src="docs/images/download-apple-silicon.svg" alt="Download V2Mac for Apple Silicon" width="300"></a> <a href="https://github.com/v2macapp/v2mac/releases/latest/download/V2Mac-Intel.dmg"><img src="docs/images/download-intel.svg" alt="Download V2Mac for Intel" width="300"></a></p>
+<p align="center"><a href="https://github.com/rmnv/v2mac/releases/latest/download/V2Mac.dmg"><img src="docs/images/download-apple-silicon.svg" alt="Download V2Mac for Apple Silicon" width="300"></a> <a href="https://github.com/rmnv/v2mac/releases/latest/download/V2Mac-Intel.dmg"><img src="docs/images/download-intel.svg" alt="Download V2Mac for Intel" width="300"></a></p>
 
 <p align="center"><a href="README.md">English</a> | <a href="README.fa.md">فارسی</a> | <a href="README.zh.md">简体中文</a> | <a href="README.zh-Hant.md">繁體中文</a> | Русский | <a href="README.de.md">Deutsch</a></p>
 
@@ -32,13 +32,24 @@ VLESS, REALITY, VMess, Trojan, Shadowsocks, Hysteria2 и WireGuard в быстр
 
 Вставьте ссылку подписки, выберите сервер — и у вас локальный прокси SOCKS5 + HTTP; или включите режим TUN, чтобы через него шёл весь Mac. V2Mac — бесплатная **альтернатива v2rayN / V2RayX для macOS** с открытым кодом, написанная нативно на SwiftUI с Liquid Glass. Без Electron, без аналитики, без телеметрии.
 
+## Об этом форке
+
+Форк сопровождает **[Антон Романов](https://github.com/rmnv)**; сейчас он основан на upstream V2Mac 1.13.0.
+
+- В запросах подписки по умолчанию отправляются постоянный редактируемый `x-hwid` в формате Remnawave и сведения об устройстве. Это можно отключить, изменить или пересоздать в **Настройки → Серверы**.
+- Ссылки на релизы, ошибки, обновления и страницу «О приложении» ведут в этот форк.
+- Исходный идентификатор приложения и каталог `~/Library/Application Support/v2mac` сохранены, поэтому настройки, профили и записи Связки ключей мигрируют на месте.
+- HWID остаётся только на устройстве и не входит в переносимую резервную копию настроек.
+
+В остальном форк следует [оригинальному V2Mac](https://github.com/v2macapp/v2mac). Атрибуция приведена в [NOTICE](NOTICE).
+
 ## Установка
 
-<p align="center"><a href="https://github.com/v2macapp/v2mac/releases/latest/download/V2Mac.dmg"><img src="docs/images/download-apple-silicon.svg" alt="Download V2Mac for Apple Silicon" width="300"></a> <a href="https://github.com/v2macapp/v2mac/releases/latest/download/V2Mac-Intel.dmg"><img src="docs/images/download-intel.svg" alt="Download V2Mac for Intel" width="300"></a></p>
+<p align="center"><a href="https://github.com/rmnv/v2mac/releases/latest/download/V2Mac.dmg"><img src="docs/images/download-apple-silicon.svg" alt="Download V2Mac for Apple Silicon" width="300"></a> <a href="https://github.com/rmnv/v2mac/releases/latest/download/V2Mac-Intel.dmg"><img src="docs/images/download-intel.svg" alt="Download V2Mac for Intel" width="300"></a></p>
 
 <p align="center"><sub>Не знаете, какой выбрать? Меню Apple → <b>Об этом Mac</b>: строка <b>Чип</b> означает Apple Silicon, <b>Процессор</b> — Intel.</sub></p>
 
-Или установите через **Homebrew** — он сам выберет сборку для вашего Mac:
+Команда Homebrew ниже устанавливает **оригинальную сборку** без HWID-доработки этого форка:
 
 ```sh
 brew install --cask v2macapp/tap/v2mac
@@ -47,7 +58,7 @@ brew install --cask v2macapp/tap/v2mac
 > [!NOTE]
 > V2Mac пока не нотаризована, поэтому macOS блокирует первый запуск. Откройте **Системные настройки → Конфиденциальность и безопасность** и нажмите **Всё равно открыть**. Подробнее в [руководстве по установке](https://github.com/v2macapp/v2mac/wiki/ru-Installation).
 
-Дальше V2Mac обновляется сама: загружает только изменившиеся файлы и устанавливает их при выходе. Предыдущие версии — на странице [Releases](https://github.com/v2macapp/v2mac/releases).
+Сборки форка проверяют его страницу [Releases](https://github.com/rmnv/v2mac/releases). Локально собранный или опубликованный вручную DMG устанавливайте вручную, если в релизе нет файлов, подписанных ключом обновлений этого приложения.
 
 ### Быстрый старт
 
@@ -111,7 +122,7 @@ brew install --cask v2macapp/tap/v2mac
 | [Решение проблем и FAQ](https://github.com/v2macapp/v2mac/wiki/ru-Troubleshooting-and-FAQ) | Частые проблемы и вопросы |
 | [Известные ограничения](https://github.com/v2macapp/v2mac/wiki/ru-Known-Limitations) | Что покрывает каждый режим, а что нет; как сообщить об уязвимости |
 
-Для защиты от утечек в Chrome используйте V2Mac вместе с [**noleaker**](https://github.com/v2macapp/noleaker), бесплатным расширением того же автора.
+Для защиты от утечек в Chrome используйте V2Mac вместе с [**noleaker**](https://github.com/v2macapp/noleaker), бесплатным расширением исходного проекта V2Mac.
 
 ## Сборка из исходников
 
@@ -123,10 +134,27 @@ xcodebuild -project v2mac.xcodeproj -scheme v2mac -configuration Debug build
 
 Для сборки Intel Debug загрузите ядро командой `ARCH=x86_64 Scripts/fetch-core.sh` и добавьте `ARCHS=x86_64` к `xcodebuild`. Для Intel DMG используйте `ARCH=x86_64 Scripts/make-dmg.sh`.
 
-Нужны Xcode 26+ и [XcodeGen](https://github.com/yonaskolb/XcodeGen). Дизайн: [docs/SPEC.md](docs/SPEC.md). Тесты: `cd Packages/V2MacCore && swift test`. Сообщения об ошибках и pull request — в [Issues](https://github.com/v2macapp/v2mac/issues).
+Нужны Xcode 26+ и [XcodeGen](https://github.com/yonaskolb/XcodeGen). Дизайн: [docs/SPEC.md](docs/SPEC.md). Тесты: `cd Packages/V2MacCore && swift test`. Сообщения об ошибках и pull request — в [Issues](https://github.com/rmnv/v2mac/issues).
+
+### Как сопровождать и публиковать форк
+
+Держите upstream и свой форк разными remote, вливайте upstream в отдельную ветку доработок, тестируйте и отправляйте её без принудительной перезаписи удалённой истории:
+
+```sh
+git remote add upstream https://github.com/v2macapp/v2mac.git
+git fetch upstream --tags
+git switch hwid-fork
+git merge upstream/main
+cd Packages/V2MacCore && swift test && cd ../..
+xcodegen generate
+Scripts/make-dmg.sh
+git push -u origin hwid-fork
+```
+
+Для публикации сначала получите и интегрируйте `origin/main`, затем влейте в `main` проверенную ветку и создайте GitHub Release, загрузив DMG и соответствующий `.sha256` из `dist/`. Для автоматических обновлений внутри приложения дополнительно нужен закрытый ключ обновлений, соответствующий открытому ключу в сборке; никогда не публикуйте этот ключ и не выдавайте неподписанный файл за автоматическое обновление.
 
 ## Лицензия
 
-[GPL-3.0](LICENSE). Включает [Xray-core](https://github.com/XTLS/Xray-core) (MPL-2.0); см. [THIRD_PARTY.md](THIRD_PARTY.md).
+[GPL-3.0](LICENSE). Включает [Xray-core](https://github.com/XTLS/Xray-core) (MPL-2.0); см. [THIRD_PARTY.md](THIRD_PARTY.md) и [NOTICE](NOTICE).
 
 <p align="center"><sub>Если V2Mac вам помогает, ⭐ поможет другим его найти.</sub></p>
