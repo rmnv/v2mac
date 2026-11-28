@@ -13,7 +13,7 @@ settings:
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES
     ARCHS: arm64
     ONLY_ACTIVE_ARCH: NO
-    MARKETING_VERSION: "0.1.0"
+    MARKETING_VERSION: "1.13.0"
     CURRENT_PROJECT_VERSION: "1"
     # "owner/name" of the app's GitHub repository; enables the app update check.
     V2MAC_REPOSITORY: "v2macapp/v2mac"
