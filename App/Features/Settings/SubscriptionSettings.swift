@@ -27,16 +27,26 @@ struct SubscriptionSettings: View {
                 TextField("User-Agent", text: $userAgent, prompt: Text("v2mac/\(Prefs.appVersion)"))
                 Toggle("Send device ID (HWID)", isOn: $sendHWID)
                 if sendHWID {
-                    HStack {
-                        TextField("HWID", text: $hwid)
-                            .textFieldStyle(.roundedBorder)
-                        Button("Regenerate") { hwid = UUID().uuidString.lowercased() }
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack {
+                            TextField("HWID", text: $hwid)
+                                .textFieldStyle(.roundedBorder)
+                            Button("Regenerate") { hwid = UUID().uuidString.lowercased() }
+                        }
+                        if !Prefs.validSubscriptionHWID(hwid) {
+                            Text("Use 10–64 letters, digits, hyphens or equals signs.")
+                                .font(.caption)
+                                .foregroundStyle(.red)
+                        }
                     }
                 }
             } header: {
                 Text("Subscriptions")
             } footer: {
-                Text("The default interval is used when the provider doesn't send one. HWID is sent only to subscription providers that require a device limit.")
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("The default interval is used when the provider doesn't send one.")
+                    Text("HWID is sent only with subscription requests for providers that use device limits.")
+                }
             }
 
             Section {

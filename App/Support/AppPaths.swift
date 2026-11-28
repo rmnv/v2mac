@@ -514,22 +514,33 @@ enum Prefs {
     }
 
     /// A random, install-local identifier used only when the user enables provider device limits.
+    /// Remnawave 3 validates `x-hwid` as 10...64 ASCII letters, digits, `=` or `-`.
     static var subscriptionHWID: String {
         get {
             let saved = defaults.string(forKey: "subscriptionHWID")?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-            if !saved.isEmpty { return String(saved.prefix(36)) }
+            if !saved.isEmpty { return saved }
             let generated = UUID().uuidString.lowercased()
             defaults.set(generated, forKey: "subscriptionHWID")
             return generated
         }
-        set { defaults.set(String(newValue.trimmingCharacters(in: .whitespacesAndNewlines).prefix(36)), forKey: "subscriptionHWID") }
+        set { defaults.set(newValue.trimmingCharacters(in: .whitespacesAndNewlines), forKey: "subscriptionHWID") }
+    }
+
+    static func validSubscriptionHWID(_ value: String) -> Bool {
+        let bytes = value.trimmingCharacters(in: .whitespacesAndNewlines).utf8
+        guard (10...64).contains(bytes.count) else { return false }
+        return bytes.allSatisfy { byte in
+            (48...57).contains(byte) || (65...90).contains(byte) || (97...122).contains(byte) || byte == 45 || byte == 61
+        }
     }
 
     static var subscriptionIdentityHeaders: [String: String] {
         guard defaults.bool(forKey: "sendSubscriptionHWID") else { return [:] }
+        let hwid = subscriptionHWID
+        guard validSubscriptionHWID(hwid) else { return [:] }
         let version = ProcessInfo.processInfo.operatingSystemVersion
         return [
-            "x-hwid": subscriptionHWID,
+            "x-hwid": hwid,
             "x-device-os": "macOS",
             "x-ver-os": "\(version.majorVersion).\(version.minorVersion).\(version.patchVersion)",
             "x-device-model": "Mac",

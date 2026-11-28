@@ -71,16 +71,9 @@ struct AboutSettings: View {
                 Text("Adds a link at /usr/local/bin/v2mac. V2Mac never replaces a file owned by another program.")
             }
             Section {
-                AboutLinkRow("LordVersa", systemImage: "person.crop.circle", detail: "github.com/LordVersA", url: AboutLinks.author)
-                AboutLinkRow("noleaker", systemImage: "eye.slash", detail: "Stops browser leaks", url: AboutLinks.noleaker)
+                AboutLinkRow("Anton Romanov", systemImage: "person.crop.circle", detail: "github.com/rmnv", url: AboutLinks.author)
             } header: {
-                Text("Developer")
-            } footer: {
-                HStack(spacing: 4) {
-                    Text("Made with")
-                    Image(systemName: "heart.fill").foregroundStyle(.red).accessibilityLabel("love")
-                    Text("by LordVersa")
-                }
+                Text("Fork author and maintainer")
             }
             Section {
                 LabeledContent("Xray-core") {

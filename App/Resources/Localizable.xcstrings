@@ -104674,6 +104674,147 @@
         }
       }
     },
+    "Anton Romanov" : {
+      "shouldTranslate" : false
+    },
+    "Fork author and maintainer" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "نویسنده و نگه‌دارندهٔ فورک"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автор и мейнтейнер форка"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分支作者与维护者"
+          }
+        }
+      }
+    },
+    "Fork by" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "فورک از"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Автор форка"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "分支作者"
+          }
+        }
+      }
+    },
+    "github.com/rmnv" : {
+      "shouldTranslate" : false
+    },
+    "HWID" : {
+      "shouldTranslate" : false
+    },
+    "HWID is sent only with subscription requests for providers that use device limits." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HWID فقط همراه درخواست‌های اشتراک برای ارائه‌دهندگانی ارسال می‌شود که محدودیت دستگاه دارند."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HWID отправляется только с запросами подписки провайдерам, использующим ограничение устройств."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "HWID 仅随订阅请求发送给使用设备限制的提供商。"
+          }
+        }
+      }
+    },
+    "Regenerate" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تولید دوباره"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сгенерировать заново"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新生成"
+          }
+        }
+      }
+    },
+    "Send device ID (HWID)" : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ارسال شناسهٔ دستگاه (HWID)"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправлять идентификатор устройства (HWID)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "发送设备 ID（HWID）"
+          }
+        }
+      }
+    },
+    "Use 10–64 letters, digits, hyphens or equals signs." : {
+      "localizations" : {
+        "fa" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "از ۱۰ تا ۶۴ حرف لاتین، رقم، خط تیره یا علامت مساوی استفاده کنید."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Используйте 10–64 латинские буквы, цифры, дефисы или знаки равенства."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "使用 10–64 个英文字母、数字、连字符或等号。"
+          }
+        }
+      }
+    },
     "Set both a username and a password, or neither." : {
       "localizations" : {
         "fa" : {
