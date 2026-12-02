@@ -16,6 +16,9 @@ permissions:
 
 jobs:
   release:
+    # Fork releases are uploaded manually unless the fork deliberately rotates the embedded
+    # update key. A tag must never publish files signed with an unavailable upstream key.
+    if: github.repository == 'v2macapp/v2mac' || github.event_name == 'workflow_dispatch'
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
