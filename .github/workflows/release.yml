@@ -16,9 +16,6 @@ permissions:
 
 jobs:
   release:
-    # Fork releases are uploaded manually unless the fork deliberately rotates the embedded
-    # update key. A tag must never publish files signed with an unavailable upstream key.
-    if: github.repository == 'v2macapp/v2mac' || github.event_name == 'workflow_dispatch'
     runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
@@ -60,8 +57,9 @@ jobs:
           SIGNING_CERT_P12: ${{ secrets.SIGNING_CERT_P12 }}
           SIGNING_CERT_PASSWORD: ${{ secrets.SIGNING_CERT_PASSWORD }}
         run: |
-          # Without the signature, every installed copy would refuse this release as an update.
-          if [[ -z "$UPDATE_SIGNING_KEY" && "$GITHUB_REF_TYPE" == "tag" ]]; then
+          # Upstream tagged releases are automatic updates and must be signed. A fork without
+          # the matching private key publishes manual-install DMGs instead.
+          if [[ -z "$UPDATE_SIGNING_KEY" && "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REPOSITORY" == "v2macapp/v2mac" ]]; then
             echo "::error::The UPDATE_SIGNING_KEY secret is not set"; exit 1
           fi
           if [[ -n "$SIGNING_CERT_P12" ]]; then
@@ -86,6 +84,7 @@ jobs:
       # The in-app updater's file-by-file release (docs/app-auto-update.md): per-file zips, bsdiff patches
       # from the last 3 releases' DMGs, and the signed files.json.
       - name: Package update files
+        if: github.repository == 'v2macapp/v2mac'
         env:
           GH_TOKEN: ${{ github.token }}
           UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
@@ -117,7 +116,13 @@ jobs:
             IMG="https://raw.githubusercontent.com/${{ github.repository }}/$TO/docs/images"
             echo "<p align=\"center\"><a href=\"$DL.dmg\"><img src=\"$IMG/download-apple-silicon.svg\" alt=\"Download V2Mac for Apple Silicon\" width=\"300\"></a> <a href=\"$DL-intel.dmg\"><img src=\"$IMG/download-intel.svg\" alt=\"Download V2Mac for Intel\" width=\"300\"></a></p>"
             echo
-            echo "With Homebrew: \`brew install --cask v2macapp/tap/v2mac\` (or \`brew upgrade --cask v2mac\`)."
+            if [[ "$GITHUB_REPOSITORY" == "v2macapp/v2mac" ]]; then
+              echo "With Homebrew: \`brew install --cask v2macapp/tap/v2mac\` (or \`brew upgrade --cask v2mac\`)."
+            else
+              echo "This fork release is a manual-install DMG. The upstream Homebrew cask does not include the fork's HWID changes."
+              echo
+              echo "Automatic-update signatures are intentionally not included because the fork does not possess the upstream private signing key."
+            fi
             echo
             echo "Requires macOS 14 or later. Choose \`V2Mac-${{ steps.v.outputs.version }}.dmg\` for Apple Silicon or \`V2Mac-${{ steps.v.outputs.version }}-intel.dmg\` for Intel. Check the matching \`.sha256\` file and follow the first-launch steps in the README."
             echo
@@ -128,8 +133,8 @@ jobs:
           } > notes.md
           cat notes.md
 
-      - name: Publish release
-        if: github.ref_type == 'tag'
+      - name: Publish upstream release
+        if: github.ref_type == 'tag' && github.repository == 'v2macapp/v2mac'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -139,10 +144,20 @@ jobs:
           gh release create "${{ steps.v.outputs.tag }}" dist/*.dmg "$RUNNER_TEMP/V2Mac.dmg" "$RUNNER_TEMP/V2Mac-Intel.dmg" dist/*.sha256 dist/*.sig dist/update/* dist/update-intel/* \
             --title "V2Mac ${{ steps.v.outputs.version }}" --notes-file notes.md
 
+      - name: Publish fork release
+        if: github.ref_type == 'tag' && github.repository != 'v2macapp/v2mac'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp "dist/V2Mac-${{ steps.v.outputs.version }}.dmg" "$RUNNER_TEMP/V2Mac.dmg"
+          cp "dist/V2Mac-${{ steps.v.outputs.version }}-intel.dmg" "$RUNNER_TEMP/V2Mac-Intel.dmg"
+          gh release create "${{ steps.v.outputs.tag }}" dist/*.dmg "$RUNNER_TEMP/V2Mac.dmg" "$RUNNER_TEMP/V2Mac-Intel.dmg" dist/*.sha256 \
+            --title "V2Mac ${{ steps.v.outputs.version }} — rmnv fork" --notes-file notes.md
+
       # Rebuilds the website with the new version and notes. Needs a SITE_TOKEN secret that can write
       # contents of v2macapp/v2macapp.github.io. The release is out, so a failure here only warns.
       - name: Rebuild the website
-        if: github.ref_type == 'tag'
+        if: github.ref_type == 'tag' && github.repository == 'v2macapp/v2mac'
         env:
           GH_TOKEN: ${{ secrets.SITE_TOKEN }}
         run: |
@@ -152,7 +167,7 @@ jobs:
       # Points the Homebrew cask (v2macapp/homebrew-tap) at the new DMG. Needs a TAP_TOKEN
       # secret with write access to that repo; fails without one so a skipped bump is noticed.
       - name: Update Homebrew tap
-        if: github.ref_type == 'tag'
+        if: github.ref_type == 'tag' && github.repository == 'v2macapp/v2mac'
         env:
           TAP_TOKEN: ${{ secrets.TAP_TOKEN }}
           VERSION: ${{ steps.v.outputs.version }}
